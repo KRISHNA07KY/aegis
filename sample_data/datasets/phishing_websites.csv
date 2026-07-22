@@ -1,0 +1,5 @@
+having_IP_Address,URL_Length,having_At_Symbol,SSLfinal_State,having_Sub_Domain,Result
+-1,1,-1,1,-1,-1
+1,1,1,-1,0,1
+1,0,1,-1,-1,1
+-1,0,-1,1,0,-1

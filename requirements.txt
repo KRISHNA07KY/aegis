@@ -1,0 +1,26 @@
+# AEGIS Sentinel - Locked Tech Stack Requirements
+
+# GUI Framework
+PySide6>=6.6.0
+
+# Data Engineering & ETL (Phase 2)
+pandas>=2.0.0
+openpyxl>=3.1.0
+
+# Image & Document Processing
+opencv-python>=4.8.0
+Pillow>=10.0.0
+
+# PDF Generation & Analysis
+PyMuPDF>=1.23.0
+reportlab>=4.0.0
+
+# Graph & Network Intelligence (Future Phases)
+networkx>=3.1
+
+# AI & LLM Engine (Future Phases)
+groq>=0.4.0
+
+# Testing Infrastructure
+pytest>=7.4.0
+pytest-qt>=4.2.0

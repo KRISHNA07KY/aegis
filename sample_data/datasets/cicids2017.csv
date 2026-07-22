@@ -1,0 +1,3 @@
+Flow ID,Source IP,Destination IP,Source Port,Destination Port,Protocol,Flow Duration,Total Fwd Packets,Total Backward Packets,Flow Bytes/s,Label,Timestamp
+192.168.10.5-104.16.207.165-54865-443-6,192.168.10.5,104.16.207.165,54865,443,6,3,2,0,128000,BENIGN,7/7/2017 8:59
+192.168.10.8-192.168.10.50-80-49154-6,192.168.10.8,192.168.10.50,80,49154,6,105,1,1,500,DOS_ATTACK_SLOWLORIS,7/7/2017 9:02

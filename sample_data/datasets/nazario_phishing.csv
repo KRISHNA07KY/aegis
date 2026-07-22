@@ -1,0 +1,3 @@
+subject,sender,recipient,body
+Urgent Account Verification Required,security@alert-bank.com,target@corp.com,"Dear Customer, your bank account has been flagged for suspicious activity. Click http://phish-bank.com/login to verify your security credentials immediately or your account will be suspended."
+Update Your PayPal Password,support@paypal-security.org,user@mail.com,"We detected an unauthorized login to your PayPal account from IP 192.168.1.1. Reset password now at http://paypal-verify-auth.org/reset."
