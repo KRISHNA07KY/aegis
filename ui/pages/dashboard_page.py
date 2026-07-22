@@ -5,6 +5,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QFrame, QGridLayout, QHBoxLayout, QLabel, QVBoxLayout, QWidget
 
 from config.theme import ThemeColors
+from services.intelligence_service import IntelligenceService
 from ui.pages.base_page import BasePage
 
 
@@ -29,11 +30,13 @@ class DashboardPage(BasePage):
         grid = QGridLayout(stats_frame)
         grid.setSpacing(16)
 
+        metrics = IntelligenceService.overview_metrics()
+        network = IntelligenceService.network_summary()
         stat_items = [
-            ("TOTAL SYSTEM ALERTS", "0 (Phase 0)", ThemeColors.ACCENT_CYAN),
-            ("ACTIVE INVESTIGATIONS", "0 Cases", ThemeColors.ACCENT_BLUE),
-            ("MULE NETWORK CLUSTERS", "0 Clusters", ThemeColors.ACCENT_PURPLE),
-            ("SYSTEM STATUS", "OPERATIONAL", ThemeColors.ACCENT_EMERALD),
+            ("REGISTERED COMPLAINTS", str(metrics["complaints"]), ThemeColors.ACCENT_CYAN),
+            ("ACTIVE INVESTIGATIONS", str(metrics["investigations"]), ThemeColors.ACCENT_BLUE),
+            ("NETWORK COMPONENTS", str(network["components"]), ThemeColors.ACCENT_PURPLE),
+            ("IMPORTED TRANSACTIONS", str(metrics["transactions"]), ThemeColors.ACCENT_EMERALD),
         ]
 
         for idx, (title, value, color) in enumerate(stat_items):

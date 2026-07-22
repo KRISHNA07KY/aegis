@@ -8,11 +8,11 @@ from typing import Dict, List, TypedDict
 
 APP_NAME: str = "AEGIS Sentinel"
 APP_SUBTITLE: str = "AI-Powered Fraud Network Intelligence & Public Safety Command Platform"
-APP_VERSION: str = "0.3.0"
+APP_VERSION: str = "0.4.0"
 APP_ORGANIZATION: str = "Public Safety Command"
 APP_COPYRIGHT: str = "© 2026 AEGIS Intelligence Labs. All Rights Reserved."
 
-CURRENT_PHASE: str = "Phase 2 - Dataset Integration & ETL System"
+CURRENT_PHASE: str = "Phase 3 - Operational Intelligence Workflows"
 
 
 class NavigationItem(TypedDict):

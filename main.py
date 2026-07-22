@@ -12,6 +12,7 @@ Application Architecture:
 
 from pathlib import Path
 import sys
+from typing import Optional
 
 # Ensure root directory is in sys.path
 root_dir = Path(__file__).resolve().parent
