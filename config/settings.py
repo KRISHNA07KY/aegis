@@ -10,11 +10,17 @@ import sys
 from typing import Dict, Any
 
 
+def _get_root_dir() -> Path:
+    if getattr(sys, "frozen", False):
+        return Path(sys.executable).parent
+    return Path(__file__).resolve().parent.parent
+
+
 @dataclass
 class AppPaths:
     """Central manager for application directory paths."""
 
-    root_dir: Path = field(default_factory=lambda: Path(__file__).resolve().parent.parent)
+    root_dir: Path = field(default_factory=_get_root_dir)
 
     @property
     def config_dir(self) -> Path:
@@ -22,7 +28,9 @@ class AppPaths:
 
     @property
     def database_dir(self) -> Path:
-        return self.root_dir / "database"
+        path = self.root_dir / "database"
+        path.mkdir(parents=True, exist_ok=True)
+        return path
 
     @property
     def logs_dir(self) -> Path:

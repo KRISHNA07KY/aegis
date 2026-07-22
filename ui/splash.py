@@ -1,17 +1,17 @@
 """AEGIS Sentinel - Application Splash Screen
 
 Dark SOC bootstrapper splash screen displaying system initialization status,
-logo, title, subtitle, and progress updates during startup.
+logo, title, subtitle, and live progress updates during startup.
 """
 
-from PySide6.QtCore import Qt, QTimer
-from PySide6.QtGui import QColor, QFont
+from PySide6.QtCore import Qt
+from PySide6.QtGui import QColor, QScreen
 from PySide6.QtWidgets import (
+    QApplication,
     QFrame,
     QHBoxLayout,
     QLabel,
     QProgressBar,
-    QSplashScreen,
     QVBoxLayout,
     QWidget,
 )
@@ -20,17 +20,21 @@ from config.constants import APP_NAME, APP_SUBTITLE, APP_VERSION
 from config.theme import ThemeColors
 
 
-class SplashWindow(QSplashScreen):
-    """Custom PySide6 Frameless Dark Theme Splash Screen."""
+class SplashWindow(QWidget):
+    """Custom PySide6 Frameless Dark Theme Splash Screen Widget."""
 
-    def __init__(self):
-        # Create a container widget for splash visual
-        container = QWidget()
-        container.setFixedSize(620, 360)
-        container.setAttribute(Qt.WA_StyledBackground, True)
-        container.setStyleSheet(
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setWindowFlags(Qt.WindowStaysOnTopHint | Qt.FramelessWindowHint | Qt.SplashScreen)
+        self.setAttribute(Qt.WA_TranslucentBackground, True)
+        self.setFixedSize(620, 360)
+
+        # Main Frame
+        frame = QFrame(self)
+        frame.setGeometry(0, 0, 620, 360)
+        frame.setStyleSheet(
             f"""
-            QWidget {{
+            QFrame {{
                 background-color: {ThemeColors.BG_DARK};
                 border: 2px solid {ThemeColors.ACCENT_CYAN};
                 border-radius: 12px;
@@ -38,7 +42,7 @@ class SplashWindow(QSplashScreen):
             """
         )
 
-        layout = QVBoxLayout(container)
+        layout = QVBoxLayout(frame)
         layout.setContentsMargins(36, 36, 36, 28)
 
         # Shield Icon & Header Text
@@ -84,6 +88,19 @@ class SplashWindow(QSplashScreen):
         self.progress_bar.setRange(0, 100)
         self.progress_bar.setValue(10)
         self.progress_bar.setTextVisible(False)
+        self.progress_bar.setStyleSheet(
+            f"""
+            QProgressBar {{
+                background-color: {ThemeColors.BG_SURFACE};
+                border: 1px solid {ThemeColors.BORDER_DEFAULT};
+                border-radius: 4px;
+            }}
+            QProgressBar::chunk {{
+                background-color: {ThemeColors.ACCENT_CYAN};
+                border-radius: 3px;
+            }}
+            """
+        )
         layout.addWidget(self.progress_bar)
 
         # Footer Version Info
@@ -93,19 +110,19 @@ class SplashWindow(QSplashScreen):
         )
         layout.addWidget(version_lbl, alignment=Qt.AlignRight)
 
-        # Convert widget to QPixmap for QSplashScreen render
-        pixmap = container.grab()
-        super().__init__(pixmap)
+        self._center_on_screen()
 
-        self.setWindowFlags(Qt.WindowStaysOnTopHint | Qt.FramelessWindowHint)
-        self.setAttribute(Qt.WA_TranslucentBackground, True)
+    def _center_on_screen(self) -> None:
+        """Center splash window on the primary screen."""
+        screen = QApplication.primaryScreen()
+        if screen:
+            geo = screen.availableGeometry()
+            x = (geo.width() - self.width()) // 2
+            y = (geo.height() - self.height()) // 2
+            self.move(geo.x() + x, geo.y() + y)
 
     def set_progress(self, percent: int, message: str) -> None:
         """Update progress bar percentage and status message text."""
         self.progress_bar.setValue(percent)
         self.status_label.setText(message)
-        self.showMessage(
-            f"\n\n\n\n\n\n\n\n  {message}",
-            Qt.AlignBottom | Qt.AlignLeft,
-            QColor(ThemeColors.TEXT_SECONDARY)
-        )
+        QApplication.processEvents()

@@ -53,31 +53,34 @@ class AppController:
     def __init__(self, app: QApplication):
         self.app = app
         self.logger = get_logger()
+        self.splash: Optional[SplashWindow] = None
         self.login_win: Optional[LoginWindow] = None
         self.main_win: Optional[MainWindow] = None
 
     def start(self) -> None:
         """Display splash screen and initialize database subsystems."""
-        splash = SplashWindow()
-        splash.show()
+        self.splash = SplashWindow()
+        self.splash.show()
         self.app.processEvents()
 
         # Step 1: Schema Initialization
-        splash.set_progress(30, "Initializing SQLite Database Engine...")
+        self.splash.set_progress(30, "Initializing SQLite Database Engine...")
         self.app.processEvents()
         SchemaInitializer.initialize_schema()
 
-        # Step 2: Run Database Migrations (v0.1.0 & v0.2.0)
-        splash.set_progress(60, "Verifying Schema Version & RBAC Migrations...")
+        # Step 2: Run Database Migrations (v0.1.0, v0.2.0 & v0.3.0)
+        self.splash.set_progress(60, "Verifying Schema Version & RBAC Migrations...")
         self.app.processEvents()
         MigrationRunner.run_migrations()
 
         # Step 3: Transition to Login Window
-        splash.set_progress(90, "Loading Authentication Subsystem...")
+        self.splash.set_progress(90, "Loading Authentication Subsystem...")
         self.app.processEvents()
 
         def launch_login():
-            splash.close()
+            if self.splash:
+                self.splash.close()
+                self.splash = None
             self.show_login()
 
         QTimer.singleShot(settings.window.splash_duration_ms, launch_login)
