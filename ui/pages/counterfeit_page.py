@@ -1,11 +1,11 @@
 """AEGIS Sentinel - Counterfeit & OCR Vision Page View."""
 
 from typing import Dict, Any
-from ui.pages.base_page import BasePage
+from ui.pages.live_data_page import LiveDataPage
 
 
-class CounterfeitPage(BasePage):
+class CounterfeitPage(LiveDataPage):
     """Document Forensics & OpenCV OCR Vision view."""
 
-    def __init__(self, nav_data: Dict[str, Any], parent=None):
-        super().__init__(nav_data, parent)
+    source = "currency_images"
+    panel_title = "Imported document and currency evidence"

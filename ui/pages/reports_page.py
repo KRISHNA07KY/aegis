@@ -1,11 +1,11 @@
 """AEGIS Sentinel - Reports & Briefings Page View."""
 
 from typing import Dict, Any
-from ui.pages.base_page import BasePage
+from ui.pages.live_data_page import LiveDataPage
 
 
-class ReportsPage(BasePage):
+class ReportsPage(LiveDataPage):
     """Intelligence Briefing & ReportLab PDF Export view."""
 
-    def __init__(self, nav_data: Dict[str, Any], parent=None):
-        super().__init__(nav_data, parent)
+    source = "messages"
+    panel_title = "Communication intelligence available for reporting"

@@ -11,6 +11,7 @@ from typing import List, Tuple
 from config.logger import get_logger
 from database.database import db_manager
 from database.phase2_migration import PHASE_2_MIGRATION
+from database.phase3_migration import PHASE_3_MIGRATION
 
 logger = get_logger()
 
@@ -138,7 +139,7 @@ class MigrationRunner:
 
         applied = cls._get_applied_migrations()
 
-        migrations = [PHASE_0_MIGRATION, PHASE_1_MIGRATION, PHASE_2_MIGRATION]
+        migrations = [PHASE_0_MIGRATION, PHASE_1_MIGRATION, PHASE_2_MIGRATION, PHASE_3_MIGRATION]
 
         for version, desc, sql in migrations:
             if version not in applied:
