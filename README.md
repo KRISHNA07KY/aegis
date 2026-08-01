@@ -9,13 +9,13 @@
 
 ---
 
-## 🛡️ Project Overview
+## Project Overview
 
 **AEGIS Sentinel** is an enterprise-grade desktop cyber intelligence platform designed for public safety agencies, financial fraud investigators, and law enforcement command centers. It unifies financial transaction tracing, graph network analysis, document forgery detection, and AI threat synthesis into a high-security native desktop command interface.
 
 ---
 
-## 🔐 Phase 1 Authentication & RBAC Architecture
+## Phase 1 Authentication & RBAC Architecture
 
 AEGIS Sentinel implements a native, enterprise-grade authentication and user administration subsystem:
 
@@ -45,14 +45,14 @@ AEGIS Sentinel implements a native, enterprise-grade authentication and user adm
 - **Active Session Tracking**: UUID-based sessions stored in `user_sessions` with automatic logout handling.
 
 ### Role-Based Access Control (RBAC) Matrix
-- 🛡️ **Administrator**: Access to all views including User Administration and System Audit.
-- 🔍 **Investigator**: Access to Executive Dashboard, Complaints Registry, Investigations, Fraud Network, and Reports.
-- 📊 **Analyst**: Access to Executive Dashboard, Fraud Network (Threat Analysis), and Reports.
-- 👁️ **Viewer**: Read-only access to Executive Dashboard and Reports.
+ **Administrator**: Access to all views including User Administration and System Audit.
+ **Investigator**: Access to Executive Dashboard, Complaints Registry, Investigations, Fraud Network, and Reports.
+ **Analyst**: Access to Executive Dashboard, Fraud Network (Threat Analysis), and Reports.
+ **Viewer**: Read-only access to Executive Dashboard and Reports.
 
 ---
 
-## 🗄️ Database Tables (`aegis_sentinel.db`)
+## Database Tables (`aegis_sentinel.db`)
 
 - `application_info`: Core application metadata.
 - `settings`: System configurations and preferences.
@@ -66,7 +66,7 @@ AEGIS Sentinel implements a native, enterprise-grade authentication and user adm
 
 ---
 
-## ⚡ Phase 2 Dataset Integration & ETL Architecture
+## Phase 2 Dataset Integration & ETL Architecture
 
 AEGIS Sentinel includes an enterprise dataset engineering engine (`etl/` package) supporting **11 real public intelligence datasets**:
 
@@ -86,7 +86,7 @@ AEGIS Sentinel includes an enterprise dataset engineering engine (`etl/` package
 
 ---
 
-## 📁 Directory Structure
+## Directory Structure
 
 ```text
 AEGIS-Sentinel/
@@ -123,7 +123,7 @@ AEGIS-Sentinel/
 
 ---
 
-## 🚀 How to Run & Default Credentials
+## How to Run & Default Credentials
 
 ### Default Administrator Account
 - **Username**: `admin`
@@ -149,13 +149,13 @@ AEGIS-Sentinel/
 
 ---
 
-## 🎥 Demonstration Flow
+## Demonstration Flow
 
 1. Launch application -> **Login Window** appears.
 2. Login as `admin` / `Admin@123` -> **Executive Dashboard** loads.
 3. Click **Dataset Integration & ETL** in the left navigation sidebar.
 4. Select `SMS Spam Collection Dataset (UCI)` from the catalogue on the left.
-5. Click **📂 Browse File** -> Select `sample_data/datasets/sms_spam.csv`.
-6. Click **⚡ Import Dataset** -> Progress bar fills in real-time as background QThread worker cleans, normalises, and inserts records.
-7. Switch to **📊 Database Statistics** tab -> Verify record counts stored in `messages` table.
-8. Switch to **🕘 Import History** tab -> Review exact execution timestamps, duration, and row metrics.
+5. Click **Browse File** -> Select `sample_data/datasets/sms_spam.csv`.
+6. Click ** Import Dataset** -> Progress bar fills in real-time as background QThread worker cleans, normalises, and inserts records.
+7. Switch to ** Database Statistics** tab -> Verify record counts stored in `messages` table.
+8. Switch to ** Import History** tab -> Review exact execution timestamps, duration, and row metrics.
